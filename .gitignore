@@ -41,3 +41,9 @@ example
 # generated native folders
 /ios
 /android
+
+# Claude Code personal settings (permissions, local overrides)
+.claude/settings.local.json
+
+# env files (API keys etc.)
+.env
