@@ -29,6 +29,16 @@ export const scanCopy = {
     makeSpecific: 'Specific to your car make',
     notInList: 'Not in our list',
   },
+  readiness: {
+    summary: (ready: number, total: number) => `${ready} of ${total} monitors ready`,
+    intro: 'Monitors are self tests the engine computer runs while you drive.',
+    ready: 'Ready',
+    notReady: 'Not ready',
+    distanceLabel: 'Distance since codes were last cleared',
+    clearNoteTitle: 'What a recent clear can mean',
+    clearNote:
+      'Clearing codes resets this distance and sets monitors to Not ready. A low distance with several monitors Not ready can mean someone cleared codes recently, for example to hide a fault before a sale. Monitors usually become ready again after a few days of normal driving.',
+  },
   sections: {
     codes: 'Fault codes',
     readiness: 'Readiness',

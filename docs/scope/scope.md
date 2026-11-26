@@ -19,7 +19,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 3 | App shell & safety notices | Foundation | done |
 | 4 | Connect & scan flow | Release 1: tonight's demo | done |
 | 5 | Fault codes & check engine light | Release 1: tonight's demo | done |
-| 6 | Readiness & distance since cleared | Release 1: tonight's demo | planned |
+| 6 | Readiness & distance since cleared | Release 1: tonight's demo | done |
 | 7 | Coolant temperature | Release 1: tonight's demo | planned |
 | 8 | Battery voltage check | Release 1: tonight's demo | planned |
 | 9 | Real Bluetooth adapter | Release 2: real adapter | planned |
@@ -75,10 +75,11 @@ Shows the check engine light status and every stored and pending code, each with
 code in `src/components/results/CodesSection.tsx`, `DtcCard.tsx`, `UrgencyBadge.tsx`
 - [x] Build it: `/develop fault codes & check engine light`
 
-### 6. Readiness & distance since cleared
+### 6. Readiness & distance since cleared · done
 Shows readiness monitor status and the distance driven since codes were last cleared, so a buyer can see if faults may have been wiped recently.
 **Done when:** each supported monitor shows ready or not ready, distance since cleared shows in km, and a short note explains what a recent clear can mean.
-- [ ] Build it: `/develop readiness & distance since cleared`
+code in `src/components/results/ReadinessSection.tsx`
+- [x] Build it: `/develop readiness & distance since cleared`
 
 ### 7. Coolant temperature
 Live engine coolant temperature with a simple "looks normal / worth checking" indicator.
