@@ -47,3 +47,5 @@ Skateboard: ship the thinnest usable whole first, then grow it release by releas
 ## Context files
 
 - [src/obd/AGENTS.md](src/obd/AGENTS.md): OBD adapter layer, `useObd()`, the simulator, and the read only and "not available" rules every screen follows.
+- [src/scan/AGENTS.md](src/scan/AGENTS.md): the connect and scan flow, live coolant polling, the battery checks, and the indicator thresholds.
+- [src/storage/AGENTS.md](src/storage/AGENTS.md): the on device SQLite database, its migrations, and the scan history and reminder stores.
