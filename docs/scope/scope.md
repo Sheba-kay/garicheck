@@ -15,7 +15,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 |---|---------|-------|--------|
 | A | App scaffold | Existing | existing |
 | 1 | Adapter layer & simulated adapter | Foundation | done |
-| 2 | Fault code table | Foundation | planned |
+| 2 | Fault code table | Foundation | done |
 | 3 | App shell & safety notices | Foundation | planned |
 | 4 | Connect & scan flow | Release 1: tonight's demo | planned |
 | 5 | Fault codes & check engine light | Release 1: tonight's demo | planned |
@@ -44,10 +44,11 @@ spec [0001](../specs/0001-adapter-layer-simulated-adapter.md) · code in `src/ob
   - [x] Remaining scenarios: faults, older car, connection drops (AC-4, AC-5, AC-6)
   - [x] Engine state voltage and coolant model, `SimulatedBadge`, `ScenarioPicker` (AC-7, AC-8, AC-4)
 
-### 2. Fault code table
+### 2. Fault code table · done
 A bundled table of the most common generic P0xxx codes, each with plain language text and one of three urgency levels (Stop now, Check soon, Keep an eye on it). Unknown codes fall back to "Check soon, see a mechanic"; manufacturer specific codes are labelled as such, not guessed.
 **Done when:** a lookup returns text and urgency for known codes, the fallback for unknown ones, and the "specific to the make" label for manufacturer codes; pending codes default to Keep an eye on it.
-- [ ] Build it: `/develop fault code table`
+code in `src/obd/faultCodes.ts`
+- [x] Build it: `/develop fault code table`
 
 ### 3. App shell & safety notices
 Home screen and navigation, a light consistent look, and the safety notices the proposal requires: parked only warning, engine and emissions only coverage message, "information, not a diagnosis".

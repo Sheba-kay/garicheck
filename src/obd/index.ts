@@ -2,6 +2,14 @@
 export { ObdProvider, useObd } from './ObdProvider';
 export type { ObdService } from './obdService';
 export {
+  describeDtc,
+  URGENCY_LABEL,
+  type DtcInfo,
+  type DtcKind,
+  type DtcSource,
+  type Urgency,
+} from './faultCodes';
+export {
   AdapterError,
   type AdapterErrorCode,
   type AdapterKind,
