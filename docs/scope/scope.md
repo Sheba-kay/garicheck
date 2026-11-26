@@ -17,7 +17,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 1 | Adapter layer & simulated adapter | Foundation | done |
 | 2 | Fault code table | Foundation | done |
 | 3 | App shell & safety notices | Foundation | done |
-| 4 | Connect & scan flow | Release 1: tonight's demo | planned |
+| 4 | Connect & scan flow | Release 1: tonight's demo | done |
 | 5 | Fault codes & check engine light | Release 1: tonight's demo | planned |
 | 6 | Readiness & distance since cleared | Release 1: tonight's demo | planned |
 | 7 | Coolant temperature | Release 1: tonight's demo | planned |
@@ -63,10 +63,11 @@ spec [0002](../specs/0002-app-shell-safety-notices.md) · code in `src/app/`, `s
 
 ## Release 1: tonight's demo (simulated adapter)
 
-### 4. Connect & scan flow
+### 4. Connect & scan flow · done
 Pick the adapter (simulated for now), connect, ask the car what it supports, read only that, then show the results. Handles a lost connection with a clear message.
 **Done when:** you can connect to the simulated adapter, run a scan, see a results screen, and disconnect cleanly; a dropped connection shows a message and lets you reconnect; unsupported readings show "not available on this car".
-- [ ] Build it: `/develop connect & scan flow`
+spec [0003](../specs/0003-connect-scan-flow.md) (assumed decision, owes `/architect` ratification) · code in `src/app/scan.tsx`, `src/scan/`, `src/components/results/`, `src/content/scan.ts`
+- [x] Build it: `/develop connect & scan flow`
 
 ### 5. Fault codes & check engine light
 Shows the check engine light status and every stored and pending code, each with its plain explanation and urgency level.
