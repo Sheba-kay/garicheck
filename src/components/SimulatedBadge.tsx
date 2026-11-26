@@ -1,32 +1,34 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { useObd } from '@/obd';
+import { font, radius, space, useTheme } from '@/theme';
 
-/** Shows "Simulated adapter" whenever the active adapter is simulated (AC-8). */
+/** Shows "Simulated adapter" in the header whenever the active adapter is simulated (spec 0001 AC-8, spec 0002 AC-4). */
 export function SimulatedBadge() {
   const { isSimulated } = useObd();
+  const t = useTheme();
   if (!isSimulated) return null;
 
   return (
-    <View style={styles.badge} accessible accessibilityRole="text" accessibilityLabel="Simulated adapter. This is not a real car.">
-      <Text style={styles.text}>Simulated adapter</Text>
+    <View
+      style={[styles.badge, { backgroundColor: t.simBg, borderColor: t.simBorder }]}
+      accessible
+      accessibilityRole="text"
+      accessibilityLabel="Simulated adapter. This is not a real car."
+    >
+      <Text style={[styles.text, { color: t.simText }]} maxFontSizeMultiplier={1.3} numberOfLines={1}>
+        Simulated adapter
+      </Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   badge: {
-    alignSelf: 'flex-start',
-    backgroundColor: '#FDE68A',
-    borderColor: '#B45309',
     borderWidth: 1,
-    borderRadius: 999,
-    paddingHorizontal: 12,
-    paddingVertical: 4,
+    borderRadius: radius.pill,
+    paddingHorizontal: space.sm + 2,
+    paddingVertical: 3,
   },
-  text: {
-    color: '#78350F',
-    fontSize: 13,
-    fontWeight: '700',
-  },
+  text: { fontSize: font.secondary - 1, fontWeight: '700' },
 });

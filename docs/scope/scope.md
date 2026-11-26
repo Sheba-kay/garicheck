@@ -16,7 +16,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | A | App scaffold | Existing | existing |
 | 1 | Adapter layer & simulated adapter | Foundation | done |
 | 2 | Fault code table | Foundation | done |
-| 3 | App shell & safety notices | Foundation | planned |
+| 3 | App shell & safety notices | Foundation | done |
 | 4 | Connect & scan flow | Release 1: tonight's demo | planned |
 | 5 | Fault codes & check engine light | Release 1: tonight's demo | planned |
 | 6 | Readiness & distance since cleared | Release 1: tonight's demo | planned |
@@ -50,10 +50,16 @@ A bundled table of the most common generic P0xxx codes, each with plain language
 code in `src/obd/faultCodes.ts`
 - [x] Build it: `/develop fault code table`
 
-### 3. App shell & safety notices
+### 3. App shell & safety notices · done
 Home screen and navigation, a light consistent look, and the safety notices the proposal requires: parked only warning, engine and emissions only coverage message, "information, not a diagnosis".
 **Done when:** the app opens to a home screen with a Scan entry point; the parked only and coverage notices are visible before a scan; the simulated label from feature 1 has a home in the layout.
-- [ ] Build it: `/develop app shell & safety notices`
+spec [0002](../specs/0002-app-shell-safety-notices.md) · code in `src/app/`, `src/theme/`, `src/content/`, `src/components/`
+- [x] Design it (spec): `/architect app shell & safety notices`
+- [x] Build it: `/develop app shell & safety notices`
+  - [x] Theme tokens, `useTheme()`, and `design.md` (AC-7, AC-8)
+  - [x] Tab shell (Home, History, Reminders), Scan route above the tabs, badge in every header (AC-2, AC-3, AC-4)
+  - [x] Home with the four notices, `Notice`, `NotDiagnosisNote`, and the Scan button (AC-1, AC-5, AC-6, AC-9)
+  - [x] Scan screen, `ScenarioPicker`, and badge on the theme, plus parked reminder and coverage notice; dark mode and large font check (AC-3, AC-6, AC-7, AC-9)
 
 ## Release 1: tonight's demo (simulated adapter)
 
