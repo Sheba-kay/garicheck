@@ -15,4 +15,8 @@ Everything the app keeps on the phone lives in one SQLite database, `garicheck.d
 - Bind values with `?` (`runAsync(sql, ...values)`); never build SQL by joining in user input.
 - A saved scan from the simulator is stored with `simulated = 1` and is always labelled "Simulated". Saved data is always shown as old, not live.
 
+## Agent skills
+
+- [expo-sqlite](../../.agents/skills/expo-sqlite/): `expo/expo`, Expo's own conventions for `expo-sqlite`: queries, `SQLiteProvider`, migrations, transactions.
+
 _Drafted by /sync from the introducing change, worth a quick human pass._

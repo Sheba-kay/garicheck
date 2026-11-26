@@ -43,6 +43,13 @@
       "skillPath": "skills/document/SKILL.md",
       "computedHash": "2d4ab42a4ffe7cc64c340fefdbcaa2ce2a84110d9885c0c99b70a696024710d0"
     },
+    "expo-sqlite": {
+      "source": "expo/expo",
+      "commit": "344583e0889db227d975350c57d9c44e09a55fb3",
+      "sourceType": "github",
+      "skillPath": "packages/expo-sqlite/skills/expo-sqlite/SKILL.md",
+      "computedHash": "f4315b99316c8f77021637573613d596f27b7e8a97a55960e2b362f74cead689"
+    },
     "scope": {
       "source": "jsmastery-pro/skills",
       "commit": "43b69e44c9ca905fe3a3418ccdf4102255e20d40",
