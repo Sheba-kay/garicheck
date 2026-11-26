@@ -1,5 +1,11 @@
 import { Stack } from "expo-router";
 
+import { ObdProvider } from "@/obd";
+
 export default function RootLayout() {
-  return <Stack />;
+  return (
+    <ObdProvider>
+      <Stack />
+    </ObdProvider>
+  );
 }

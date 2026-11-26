@@ -14,7 +14,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | # | Feature | Phase | Status |
 |---|---------|-------|--------|
 | A | App scaffold | Existing | existing |
-| 1 | Adapter layer & simulated adapter | Foundation | planned |
+| 1 | Adapter layer & simulated adapter | Foundation | done |
 | 2 | Fault code table | Foundation | planned |
 | 3 | App shell & safety notices | Foundation | planned |
 | 4 | Connect & scan flow | Release 1: tonight's demo | planned |
@@ -33,10 +33,16 @@ Expo SDK 58 with Expo Router, TypeScript, pnpm. Boilerplate removed; it shows a 
 
 ## Foundations
 
-### 1. Adapter layer & simulated adapter · needs a decision
+### 1. Adapter layer & simulated adapter · done
 One small adapter interface (connect, send a command, read the reply, disconnect) that every screen talks to, plus a simulated adapter behind it so the whole app runs on the emulator tonight. The real Bluetooth adapter (feature 9) plugs in behind the same interface tomorrow with no screen changes. Keep it thin.
 **Done when:** screens only ever talk to the adapter interface; the simulated adapter returns realistic replies for codes, readiness, coolant, and voltage (including an "unsupported" case and a dropped connection case); a clear "Simulated adapter" label shows whenever it is active; switching implementations is a one line change.
-- [ ] Design it (spec): `/architect adapter layer & simulated adapter`
+spec [0001](../specs/0001-adapter-layer-simulated-adapter.md) · code in `src/obd/`
+- [x] Design it (spec): `/architect adapter layer & simulated adapter`
+- [x] Build it: `/develop adapter layer & simulated adapter`
+  - [x] Types, config, and ELM327 parser (AC-2, AC-3, AC-5)
+  - [x] Healthy car end to end: simulator, service, `useObd()` provider, temporary check screen (AC-1, AC-3, AC-9)
+  - [x] Remaining scenarios: faults, older car, connection drops (AC-4, AC-5, AC-6)
+  - [x] Engine state voltage and coolant model, `SimulatedBadge`, `ScenarioPicker` (AC-7, AC-8, AC-4)
 
 ### 2. Fault code table
 A bundled table of the most common generic P0xxx codes, each with plain language text and one of three urgency levels (Stop now, Check soon, Keep an eye on it). Unknown codes fall back to "Check soon, see a mechanic"; manufacturer specific codes are labelled as such, not guessed.

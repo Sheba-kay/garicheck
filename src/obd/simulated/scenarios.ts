@@ -1,0 +1,80 @@
+import type { Scenario, ScenarioId } from '../types';
+
+// Values from spec 0001, "Scenario values". Every code here must exist in the
+// feature 2 fault code table (P1234 exercises the manufacturer label).
+
+export const SCENARIOS: Record<ScenarioId, Scenario> = {
+  healthy: {
+    id: 'healthy',
+    label: 'Healthy car',
+    description: 'No faults, all monitors ready, every reading available.',
+    protocol: 'A6',
+    supportedPids: [0x01, 0x05, 0x31],
+    mil: false,
+    stored: [],
+    pending: [],
+    notReadyMonitors: [],
+    distanceSinceClearedKm: 4820,
+    coolantStartC: 70,
+    coolantMaxC: 90,
+    restingV: 12.6,
+    crankMinV: 10.1,
+    chargingV: 14.1,
+  },
+  faults: {
+    id: 'faults',
+    label: 'Faults present',
+    description: 'Check engine light on, stored and pending codes, recently cleared.',
+    protocol: 'A6',
+    supportedPids: [0x01, 0x05, 0x31],
+    mil: true,
+    stored: ['P0301', 'P0171'],
+    pending: ['P0420', 'P1234'],
+    notReadyMonitors: ['Catalyst', 'EVAP system'],
+    distanceSinceClearedKm: 37,
+    coolantStartC: 75,
+    coolantMaxC: 108,
+    restingV: 12.2,
+    crankMinV: 9.3,
+    chargingV: 13.2,
+  },
+  limited: {
+    id: 'limited',
+    label: 'Older car, limited support',
+    description: 'Older non CAN protocol. No coolant, no distance, no pending codes.',
+    protocol: 'A3',
+    supportedPids: [0x01],
+    mil: true,
+    stored: ['P0133'],
+    pending: null,
+    notReadyMonitors: ['Catalyst'],
+    distanceSinceClearedKm: 0,
+    coolantStartC: 0,
+    coolantMaxC: 0,
+    restingV: 12.5,
+    crankMinV: 9.9,
+    chargingV: 14.0,
+  },
+  drops: {
+    id: 'drops',
+    label: 'Connection drops',
+    description: 'Healthy car, but the link fails partway through the first scan.',
+    protocol: 'A6',
+    supportedPids: [0x01, 0x05, 0x31],
+    mil: false,
+    stored: [],
+    pending: [],
+    notReadyMonitors: [],
+    distanceSinceClearedKm: 4820,
+    coolantStartC: 70,
+    coolantMaxC: 90,
+    restingV: 12.6,
+    crankMinV: 10.1,
+    chargingV: 14.1,
+    dropAfterCommands: 4,
+  },
+};
+
+export const DEFAULT_SCENARIO_ID: ScenarioId = 'healthy';
+
+export const SCENARIO_LIST: Scenario[] = Object.values(SCENARIOS);
