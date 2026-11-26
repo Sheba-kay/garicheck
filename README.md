@@ -55,11 +55,17 @@ Full Windows setup, step by step: [docs/SETUP.md](docs/SETUP.md).
    ```bash
    pnpm install
    ```
-3. Start the app:
+3. Start the app (Android Studio):
    ```bash
    pnpm run android
    ```
    This starts the Expo dev server and opens the app in Expo Go on the emulator. Saving a file reloads the app automatically.
+   
+4. Start the app (using in-built Expo Go if Android Studio not installed):
+   ```bash
+   pnpm start
+   ```
+   This starts the Expo dev server and opens the app in Expo Go client.
 
 If the app shows an error that a file "could not be found" right after you add new files or folders, restart the dev server with a clean cache:
 
