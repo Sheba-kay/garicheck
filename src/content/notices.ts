@@ -14,7 +14,6 @@ export const copy = {
     'This is information, not a diagnosis. A fault code points to a system, not to one failed part. For anything marked Stop now or Check soon, see a mechanic.',
   scanButton: 'Scan my car',
   scanParkedReminder: 'Parked with the handbrake on?',
-  historyPlaceholder: 'Scan history is coming in a later release. Your past scans will be saved here, on this phone.',
   remindersPlaceholder: 'Maintenance reminders are coming in a later release.',
   tabs: { home: 'Home', history: 'History', reminders: 'Reminders' },
 } as const;

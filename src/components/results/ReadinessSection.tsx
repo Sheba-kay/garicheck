@@ -12,7 +12,7 @@ import { ResultRow, ResultSection } from './ResultSection';
 const c = scanCopy.readiness;
 
 /** Feature 6: each supported monitor ready or not, distance since cleared, and what a recent clear means. */
-export function ReadinessSection({ result }: { result: ScanResult }) {
+export function ReadinessSection({ result }: { result: Pick<ScanResult, 'readiness' | 'distanceKm'> }) {
   const t = useTheme();
   const monitors = result.readiness;
   // Not ready first: those are the ones worth reading.

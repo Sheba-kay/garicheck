@@ -18,7 +18,7 @@ function describeAll(reading: Reading<Dtc[]>, kind: DtcKind): DtcInfo[] | null {
 }
 
 /** Feature 5: check engine light, stored and pending codes with explanation and urgency, and the coverage note. */
-export function CodesSection({ result }: { result: ScanResult }) {
+export function CodesSection({ result }: { result: Pick<ScanResult, 'mil' | 'stored' | 'pending'> }) {
   const t = useTheme();
   const stored = describeAll(result.stored, 'stored');
   const pending = describeAll(result.pending, 'pending');

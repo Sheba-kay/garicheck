@@ -23,7 +23,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 7 | Coolant temperature | Release 1: tonight's demo | done |
 | 8 | Battery voltage check | Release 1: tonight's demo | done |
 | 9 | Real Bluetooth adapter | Release 2: real adapter | planned |
-| 10 | Scan history on the phone | Release 3: history & reminders | planned |
+| 10 | Scan history on the phone | Release 3: history & reminders | done |
 | 11 | Maintenance reminders | Release 3: history & reminders | planned |
 
 ## Already built
@@ -102,10 +102,12 @@ A real adapter implementation behind the feature 1 interface, tested on a physic
 
 ## Release 3: history & reminders
 
-### 10. Scan history on the phone · needs a decision
+### 10. Scan history on the phone · done
 Save a summary of each scan on the phone so you can review it later with no adapter and no internet.
 **Done when:** each finished scan is saved as a summary (not every raw reading); a history list opens offline; an old scan is clearly marked as saved, not live.
-- [ ] Design it (spec): `/architect scan history on the phone`
+spec [0005](../specs/0005-scan-history.md) (assumed decision, owes `/architect` ratification) · code in `src/storage/`, `src/history/`, `src/app/(tabs)/history.tsx`, `src/app/scan-history/[id].tsx`
+- [ ] Design it (spec): `/architect scan history on the phone` (ratify the assumed spec 0005)
+- [x] Build it: `/develop scan history on the phone`
 
 ### 11. Maintenance reminders · needs a decision
 Set reminders for oil, filters, or service by date or by mileage you enter. Works without the adapter.

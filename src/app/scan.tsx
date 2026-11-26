@@ -14,6 +14,7 @@ import { CoolantSection } from '@/components/results/CoolantSection';
 import { ReadinessSection } from '@/components/results/ReadinessSection';
 import { copy } from '@/content/notices';
 import { scanCopy } from '@/content/scan';
+import { useSaveFinishedScans } from '@/history/useSaveFinishedScans';
 import { formatTime } from '@/scan/format';
 import { useBatteryChecks } from '@/scan/useBatteryChecks';
 import { useLiveCoolant } from '@/scan/useLiveCoolant';
@@ -26,6 +27,7 @@ export default function Scan() {
 
   const busy = stage === 'connecting' || stage === 'scanning';
   const showResults = result !== null && (stage === 'results' || stage === 'lost');
+  useSaveFinishedScans(result);
   const battery = useBatteryChecks(result);
   // The starting check needs the adapter to itself, so live coolant pauses while any check runs.
   const polling = stage === 'results' && battery.busy === null;
