@@ -22,7 +22,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 6 | Readiness & distance since cleared | Release 1: tonight's demo | done |
 | 7 | Coolant temperature | Release 1: tonight's demo | done |
 | 8 | Battery voltage check | Release 1: tonight's demo | done |
-| 9 | Real Bluetooth adapter | Release 2: real adapter | planned |
+| 9 | Real Bluetooth adapter | Release 2: real adapter | in-progress |
 | 10 | Scan history on the phone | Release 3: history & reminders | done |
 | 11 | Maintenance reminders | Release 3: history & reminders | done |
 
@@ -95,10 +95,12 @@ spec [0004](../specs/0004-live-coolant-battery-checks.md) (assumed decision, owe
 
 ## Release 2: real adapter (tomorrow, physical phone)
 
-### 9. Real Bluetooth adapter · needs a decision
+### 9. Real Bluetooth adapter · in-progress (built, untested on hardware)
 A real adapter implementation behind the feature 1 interface, tested on a physical Android phone with a development build (Expo Go and the emulator cannot do Bluetooth). The simulated adapter stays available as a switch.
 **Done when:** on a physical phone, the app finds and connects to the adapter, reads voltage and codes from a real car, and recovers from a dropped link; you can switch back to simulated mode; every car tried is noted with make, model, year, and whether it answered.
-- [ ] Design it (spec): `/architect real bluetooth adapter`
+spec [0007](../specs/0007-real-bluetooth-adapter.md) (assumed: Classic Bluetooth; owes `/architect` once the adapter model is known) · code in `src/obd/bluetooth/`, `src/components/AdapterPicker.tsx` · test steps in `docs/SETUP.md` section 9, car log in `docs/car-tests.md`
+- [ ] Design it (spec): `/architect real bluetooth adapter` (confirm Classic vs BLE, ratify spec 0007)
+- [x] Build it: `/develop real bluetooth adapter` (typechecks; the simulator still runs in Expo Go; not yet run on a phone)
 
 ## Release 3: history & reminders
 

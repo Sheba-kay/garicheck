@@ -78,6 +78,20 @@ export const scanCopy = {
       limit: (lo: number, hi: number) => `Looks normal from ${lo} to ${hi} V.`,
     },
   },
+  adapter: {
+    heading: 'Adapter',
+    simulated: 'Simulated adapter (demo)',
+    bluetooth: 'Bluetooth OBD adapter',
+    pairHint:
+      'Pair the adapter in your phone’s Bluetooth settings first (the PIN is usually 1234 or 0000), then pick it here.',
+    noneFound: 'No paired devices found. Pair your adapter in Bluetooth settings, then tap Refresh.',
+    noPermission: 'garicheck needs the Nearby devices permission to use Bluetooth. Allow it, then tap Refresh.',
+    bluetoothOff: 'Bluetooth is off. Turn it on, then tap Refresh.',
+    listFailed: 'Could not list paired devices. Tap Refresh to try again.',
+    refresh: 'Refresh',
+    openSettings: 'Open Bluetooth settings',
+    pickFirst: 'Pick your Bluetooth adapter above first.',
+  },
   sections: {
     codes: 'Fault codes',
     readiness: 'Readiness',

@@ -3,6 +3,7 @@
 
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { AdapterPicker } from '@/components/AdapterPicker';
 import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
 import { NotDiagnosisNote } from '@/components/NotDiagnosisNote';
@@ -15,6 +16,7 @@ import { ReadinessSection } from '@/components/results/ReadinessSection';
 import { copy } from '@/content/notices';
 import { scanCopy } from '@/content/scan';
 import { useSaveFinishedScans } from '@/history/useSaveFinishedScans';
+import { useObd } from '@/obd';
 import { formatTime } from '@/scan/format';
 import { useBatteryChecks } from '@/scan/useBatteryChecks';
 import { useLiveCoolant } from '@/scan/useLiveCoolant';
@@ -24,6 +26,8 @@ import { radius, space, useTheme } from '@/theme';
 export default function Scan() {
   const t = useTheme();
   const { stage, result, error, cutOff, connectAndScan, rescan, disconnect } = useScan();
+  const { kind, deviceAddress } = useObd();
+  const needsDevice = kind === 'bluetooth' && !deviceAddress;
 
   const busy = stage === 'connecting' || stage === 'scanning';
   const showResults = result !== null && (stage === 'results' || stage === 'lost');
@@ -42,6 +46,7 @@ export default function Scan() {
             <Text style={[styles.reminderText, { color: t.warning }]}>{copy.scanParkedReminder}</Text>
           </View>
           <Notice tone="info" body={copy.coverage} icon={{ ios: 'car.fill', android: 'directions_car' }} />
+          <AdapterPicker />
           <ScenarioPicker />
           <Text style={[styles.hint, { color: t.muted }]}>{scanCopy.readyHint}</Text>
           {error === 'connectFailed' && (
@@ -54,7 +59,9 @@ export default function Scan() {
             label={scanCopy.connectButton}
             icon={{ ios: 'antenna.radiowaves.left.and.right', android: 'bluetooth_searching' }}
             onPress={connectAndScan}
+            disabled={needsDevice}
           />
+          {needsDevice && <Text style={[styles.hint, { color: t.muted }]}>{scanCopy.adapter.pickFirst}</Text>}
         </>
       )}
 

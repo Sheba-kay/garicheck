@@ -1,6 +1,7 @@
 // The only OBD entry point screens may import (AC-1).
 export { ObdProvider, useObd } from './ObdProvider';
 export type { ObdService } from './obdService';
+export { looksLikeObd, type PairedDevice } from './bluetooth/native';
 export {
   describeDtc,
   URGENCY_LABEL,

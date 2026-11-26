@@ -115,6 +115,34 @@ echo n | node ./scripts/reset-project.js
 - This deleted the example screens, components and images, and left a blank `src/app/index.tsx` and `_layout.tsx`.
 - The `reset-project` entry was then removed from `package.json`.
 
+## 9. Test with a real OBD adapter (development build)
+
+Expo Go and the emulator have no Bluetooth, so the real adapter (feature 9, [spec 0007](specs/0007-real-bluetooth-adapter.md)) needs a development build on a physical Android phone. Until you do this, the app simply hides the Bluetooth option and runs the simulator.
+
+1. On the phone, turn on Developer options and USB debugging, plug it in by USB, and accept the prompt. Check it shows up:
+   ```powershell
+   & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" devices
+   ```
+2. Build and install the development build (the first build takes a while; it generates the `android/` folder, which is gitignored):
+   ```powershell
+   npx expo run:android --device
+   ```
+   Pick the phone when asked. If you'd rather build in the cloud, `npx eas-cli@latest build --profile development --platform android` works too, but it needs an Expo account and an `eas.json` first.
+3. Pair the adapter in the phone's **Bluetooth settings** (the PIN is usually `1234` or `0000`). Plug it into the car's OBD port and turn the key to ON (engine off is fine for the first scan).
+4. In the app: **Scan my car → Adapter: Bluetooth OBD adapter**, pick the adapter (names like `OBDII`, `OBD2`, `V-LINK` are picked for you), then **Connect and scan**.
+5. Log every car you try in [car-tests.md](car-tests.md).
+
+**If something goes wrong**
+
+| What you see | What it likely means |
+|---|---|
+| The adapter never shows in the phone's Bluetooth list, or it pairs but never connects | It may be a **BLE** adapter, not Classic. The current code assumes Classic. See spec 0007. |
+| The app crashes when you pick Bluetooth or connect | `react-native-bluetooth-classic` failing on the New Architecture. `expo-doctor` flags it as untested there. |
+| "Could not connect to the adapter" | Bluetooth off, the Nearby devices permission refused, the key not at ON, or another app holding the adapter. |
+| Connects, but every reading says "not available" | The car uses a protocol the auto detect missed. Note it in the car log, with the `ATDPN` reply if you can. |
+
+To go back to the demo, choose **Adapter: Simulated adapter (demo)** on the Scan screen.
+
 ## Optional: ANDROID_HOME
 
 `ANDROID_HOME` isn't set. Expo found the SDK in its default location anyway. If a tool ever says it can't find the Android SDK or `adb`, set these Windows **user** environment variables, then restart VS Code:
