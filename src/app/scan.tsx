@@ -15,6 +15,8 @@ import { ReadinessSection } from '@/components/results/ReadinessSection';
 import { copy } from '@/content/notices';
 import { scanCopy } from '@/content/scan';
 import { formatTime } from '@/scan/format';
+import { useBatteryChecks } from '@/scan/useBatteryChecks';
+import { useLiveCoolant } from '@/scan/useLiveCoolant';
 import { useScan } from '@/scan/useScan';
 import { radius, space, useTheme } from '@/theme';
 
@@ -24,6 +26,10 @@ export default function Scan() {
 
   const busy = stage === 'connecting' || stage === 'scanning';
   const showResults = result !== null && (stage === 'results' || stage === 'lost');
+  const battery = useBatteryChecks(result);
+  // The starting check needs the adapter to itself, so live coolant pauses while any check runs.
+  const polling = stage === 'results' && battery.busy === null;
+  const coolant = useLiveCoolant(result, polling);
 
   return (
     <ScrollView style={{ backgroundColor: t.background }} contentContainerStyle={styles.container}>
@@ -85,14 +91,23 @@ export default function Scan() {
           <Text style={[styles.meta, { color: t.muted }]}>{scanCopy.scannedAt(formatTime(result.finishedAt))}</Text>
           <CodesSection result={result} />
           <ReadinessSection result={result} />
-          <CoolantSection result={result} />
-          <BatterySection result={result} />
+          <CoolantSection live={coolant} polling={polling} paused={battery.busy === 'starting'} />
+          <BatterySection
+            result={result}
+            resting={battery.resting}
+            starting={battery.starting}
+            charging={battery.charging}
+            busy={battery.busy}
+            failed={battery.failed}
+            canRun={stage === 'results'}
+            onRun={battery.run}
+          />
         </>
       )}
 
       {stage === 'results' && (
         <View style={styles.actions}>
-          <Button label={scanCopy.rescanButton} onPress={rescan} />
+          <Button label={scanCopy.rescanButton} onPress={rescan} disabled={battery.busy !== null} />
           <Button label={scanCopy.disconnectButton} onPress={disconnect} />
         </View>
       )}

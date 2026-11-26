@@ -20,8 +20,8 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 4 | Connect & scan flow | Release 1: tonight's demo | done |
 | 5 | Fault codes & check engine light | Release 1: tonight's demo | done |
 | 6 | Readiness & distance since cleared | Release 1: tonight's demo | done |
-| 7 | Coolant temperature | Release 1: tonight's demo | planned |
-| 8 | Battery voltage check | Release 1: tonight's demo | planned |
+| 7 | Coolant temperature | Release 1: tonight's demo | done |
+| 8 | Battery voltage check | Release 1: tonight's demo | done |
 | 9 | Real Bluetooth adapter | Release 2: real adapter | planned |
 | 10 | Scan history on the phone | Release 3: history & reminders | planned |
 | 11 | Maintenance reminders | Release 3: history & reminders | planned |
@@ -81,15 +81,17 @@ Shows readiness monitor status and the distance driven since codes were last cle
 code in `src/components/results/ReadinessSection.tsx`
 - [x] Build it: `/develop readiness & distance since cleared`
 
-### 7. Coolant temperature
+### 7. Coolant temperature · done
 Live engine coolant temperature with a simple "looks normal / worth checking" indicator.
 **Done when:** the temperature updates live while connected at a sensible polling rate, stops when disconnected, and flags readings above the normal operating range.
-- [ ] Build it: `/develop coolant temperature`
+spec [0004](../specs/0004-live-coolant-battery-checks.md) (assumed decision, owes `/architect` ratification) · code in `src/scan/useLiveCoolant.ts`, `src/scan/thresholds.ts`, `src/components/results/CoolantSection.tsx`
+- [x] Build it: `/develop coolant temperature`
 
-### 8. Battery voltage check
+### 8. Battery voltage check · done
 Resting, starting, and charging voltage read from the adapter, each with a "looks normal / worth checking" indicator against the stated thresholds (resting ≥ 12.4 V, charging 13.5 to 14.7 V, starting stays above 9.6 V).
 **Done when:** each of the three checks shows its value and indicator; the starting check samples quickly for a few seconds and reports the lowest value as approximate; the screen says this is a voltage check, not a battery health test.
-- [ ] Build it: `/develop battery voltage check`
+spec [0004](../specs/0004-live-coolant-battery-checks.md) (assumed decision, owes `/architect` ratification) · code in `src/scan/useBatteryChecks.ts`, `src/scan/thresholds.ts`, `src/components/results/BatterySection.tsx`
+- [x] Build it: `/develop battery voltage check`
 
 ## Release 2: real adapter (tomorrow, physical phone)
 
