@@ -14,6 +14,19 @@ const MIGRATIONS: string[] = [
      scenario TEXT,
      summary TEXT NOT NULL
    );`,
+  // 2: maintenance reminders (feature 11)
+  `CREATE TABLE IF NOT EXISTS reminders (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     title TEXT NOT NULL,
+     kind TEXT NOT NULL,
+     due_date TEXT,
+     due_km INTEGER,
+     created_at TEXT NOT NULL
+   );
+   CREATE TABLE IF NOT EXISTS settings (
+     key TEXT PRIMARY KEY,
+     value TEXT
+   );`,
 ];
 
 /** Runs each migration newer than the database's user_version, in order. */

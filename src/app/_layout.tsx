@@ -44,6 +44,10 @@ export default function RootLayout() {
               name="scan-history/[id]"
               options={{ title: 'Saved scan', headerRight: () => <SimulatedBadge /> }}
             />
+            <Stack.Screen
+              name="reminder/[id]"
+              options={{ title: 'Reminder', headerRight: () => <SimulatedBadge /> }}
+            />
           </Stack>
         </ThemeProvider>
       </ObdProvider>

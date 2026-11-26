@@ -35,6 +35,5 @@ Values live only in [`src/theme/tokens.ts`](src/theme/tokens.ts). Read them with
 - `Notice` (`src/components/Notice.tsx`): a tinted card with a 4 dp left stripe and a leading icon in the tone color. `warning` for the parked notice, `info` for the rest. Title optional, body always in `text`.
 - `NotDiagnosisNote`: drop it under every results view (features 5 to 8).
 - `Button`: filled accent, `size="large"` for the screen's main action, optional leading icon.
-- `ComingLater`: placeholder card for tabs whose feature ships later.
 - Icons: always use `Icon` (`src/components/Icon.tsx`), never `SymbolView` directly. It takes `name={{ ios, android }}` (SF Symbol / Material name), hides the icon from screen readers, and scales its box with the system font size so the Android glyph never clips.
 - Screens scroll (`ScrollView`) so nothing clips at the largest font size. Touch targets are at least 48 dp.

@@ -24,7 +24,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 8 | Battery voltage check | Release 1: tonight's demo | done |
 | 9 | Real Bluetooth adapter | Release 2: real adapter | planned |
 | 10 | Scan history on the phone | Release 3: history & reminders | done |
-| 11 | Maintenance reminders | Release 3: history & reminders | planned |
+| 11 | Maintenance reminders | Release 3: history & reminders | done |
 
 ## Already built
 
@@ -109,10 +109,12 @@ spec [0005](../specs/0005-scan-history.md) (assumed decision, owes `/architect` 
 - [ ] Design it (spec): `/architect scan history on the phone` (ratify the assumed spec 0005)
 - [x] Build it: `/develop scan history on the phone`
 
-### 11. Maintenance reminders · needs a decision
+### 11. Maintenance reminders · done
 Set reminders for oil, filters, or service by date or by mileage you enter. Works without the adapter.
 **Done when:** you can add, edit, and delete a reminder by date or mileage; due and overdue reminders stand out; it all works offline.
-- [ ] Design it (spec): `/architect maintenance reminders`
+spec [0006](../specs/0006-maintenance-reminders.md) (assumed decision, owes `/architect` ratification) · code in `src/reminders/`, `src/app/(tabs)/reminders.tsx`, `src/app/reminder/[id].tsx`
+- [ ] Design it (spec): `/architect maintenance reminders` (ratify the assumed spec 0006)
+- [x] Build it: `/develop maintenance reminders`
 
 ## Deferred
 Out of scope for the current build pass, kept so the plan stays honest.
